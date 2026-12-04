@@ -87,9 +87,14 @@ fn do_build() {
     // with the flag of its instruction set, as libwebp's own CMake build does (WEBP_SIMD_FLAGS),
     // and joined to the library. The rest is compiled without them, and WEBP_HAVE_SSE41/AVX2 let
     // libwebp pick those functions at run time when the CPU has them (VP8GetCPUInfo).
-    let mut by_flag: Vec<(&str, Vec<PathBuf>)> = simd.iter().map(|(_, flag)| (*flag, Vec::new())).collect();
+    let mut by_flag: Vec<(&str, Vec<PathBuf>)> =
+        simd.iter().map(|(_, flag)| (*flag, Vec::new())).collect();
     for f in sources {
-        let name = f.file_name().and_then(|n| n.to_str()).unwrap_or_default().to_string();
+        let name = f
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or_default()
+            .to_string();
         match simd.iter().position(|(suffix, _)| name.ends_with(suffix)) {
             Some(i) => by_flag[i].1.push(manifest_dir.join(f)),
             None => {
